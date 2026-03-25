@@ -20,21 +20,21 @@ traffic without relying on ordinary socket dialing behavior.
   `net.Listener` (via `net.Pipe`) serving real HTTP requests.
 - `example5` (`cmd/example5-wireguard-http`): WireGuard-backed tunnel between
   client and server, with HTTP served and consumed over the tunnel.
+- `example6` (`cmd/example6-remotedialer-http`): remotedialer-based tunnel with
+  reversed roles (request initiator runs remotedialer server, target side runs
+  remotedialer client).
 
 ## Running
 
-Use `make exampleN` for examples 1-4:
+Use `make` targets for each example:
 
 ```bash
 make example1
 make example2
 make example3
 make example4
-```
-
-For example 5, run server and client separately:
-
-```bash
-go run ./cmd/example5-wireguard-http -mode server
-go run ./cmd/example5-wireguard-http -mode client
+make example5-server
+make example5-client
+make example6-client
+make example6-server
 ```
